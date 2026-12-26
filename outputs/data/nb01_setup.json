@@ -1,0 +1,14 @@
+{
+  "n_samples": 6000,
+  "monotone_directions": {
+    "income": -1,
+    "tenure": -1,
+    "dose": 1
+  },
+  "income_sparse_region": [
+    6.0,
+    8.5
+  ],
+  "held_out_rmse": 1.5701707601547241,
+  "held_out_r2": 0.42919474840164185
+}

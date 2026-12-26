@@ -1,0 +1,58 @@
+# Monotonic Constraints Arena: single source of truth for the planted-monotone world.
+# Every knob the generator, models, diagnostics and arena use lives here, not inline in code.
+
+seed: 7
+n_samples: 6000
+noise_sd: 1.5          # regression noise added on top of the planted (noiseless) signal
+test_size: 0.25
+baseline: 0.0          # constant offset of the latent score
+class_scale: 1.2       # logistic steepness for the classification target
+primary_feature: income   # the headline feature for the showpiece (monotone decreasing)
+
+# Model hyperparameters (shared across libraries; small and fast on 2 CPU cores).
+n_estimators: 400
+max_depth: 4
+learning_rate: 0.05
+
+libraries:
+  - xgboost
+  - lightgbm
+  - catboost
+
+# Per-feature world rules.
+# kind: monotone | non_monotone | irrelevant
+# direction: +1 (target non-decreasing) | -1 (non-increasing) | 0 (unconstrained)
+# beta: effect size.  sparse_region/[lo, hi] + sparse_keep: thin that band to sparse_keep fraction.
+features:
+  income:
+    kind: monotone
+    direction: -1        # more income -> lower risk (the planted truth)
+    beta: 3.0
+    low: 0.0
+    high: 10.0
+    sparse_region: [6.0, 8.5]   # the thin band where the free model invents a reversal
+    sparse_keep: 0.08
+  tenure:
+    kind: monotone
+    direction: -1        # longer tenure -> lower risk
+    beta: 2.0
+    low: 0.0
+    high: 10.0
+  dose:
+    kind: monotone
+    direction: 1         # higher dose -> higher response (a +1 control, both directions covered)
+    beta: 2.0
+    low: 0.0
+    high: 10.0
+  utilization:
+    kind: non_monotone   # U-shaped: very low and very high are both risky (the counter-case)
+    direction: 0
+    beta: 2.5
+    low: 0.0
+    high: 10.0
+  noise_feat:
+    kind: irrelevant     # pure noise predictor; direction is unknowable, so never constrain it
+    direction: 0
+    beta: 0.0
+    low: 0.0
+    high: 10.0

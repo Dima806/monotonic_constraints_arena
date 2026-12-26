@@ -1,0 +1,8 @@
+{
+  "extrapolation_gain": 0.09956882222116492,
+  "adverse_action_customer_rising_income_band": [
+    0.06289308176100629,
+    9.937106918238994
+  ],
+  "note": "a higher income must never raise the predicted risk"
+}

@@ -1,0 +1,12 @@
+{
+  "constrained_ice_max": {
+    "xgboost": 0.0,
+    "lightgbm": 0.0,
+    "catboost": 0.0
+  },
+  "one_liners": {
+    "xgboost": "monotone_constraints=(-1, -1, 1, 0, 0)",
+    "lightgbm": "monotone_constraints=[-1, -1, 1, 0, 0]",
+    "catboost": "monotone_constraints=[-1, -1, 1, 0, 0]"
+  }
+}

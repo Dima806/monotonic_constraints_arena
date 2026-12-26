@@ -1,0 +1,44 @@
+{
+  "checklist": [
+    "Constrain only directions you genuinely know.",
+    "Verify monotonicity on a dense grid, never from the flag.",
+    "Read the response shape (PDP, ICE), not just the error.",
+    "Expect ~0 cost when the prior is true; a real cost means it was false.",
+    "Use interaction constraints when a direction must hold regardless of others."
+  ],
+  "arena": [
+    {
+      "library": "xgboost",
+      "rmse_unc": 1.5702,
+      "rmse_con": 1.5712,
+      "acc_cost_%": 0.07,
+      "pdp_reversed_unc": 0.319,
+      "ice_any_unc": 1.0,
+      "ice_max_con": 0.0,
+      "sparse_gain": 0.0235,
+      "extrap_gain": 0.0996
+    },
+    {
+      "library": "lightgbm",
+      "rmse_unc": 1.5775,
+      "rmse_con": 1.5606,
+      "acc_cost_%": -1.07,
+      "pdp_reversed_unc": 0.353,
+      "ice_any_unc": 1.0,
+      "ice_max_con": 0.0,
+      "sparse_gain": 0.0236,
+      "extrap_gain": 0.12
+    },
+    {
+      "library": "catboost",
+      "rmse_unc": 1.5493,
+      "rmse_con": 1.5491,
+      "acc_cost_%": -0.01,
+      "pdp_reversed_unc": 0.101,
+      "ice_any_unc": 1.0,
+      "ice_max_con": 0.0,
+      "sparse_gain": -0.0212,
+      "extrap_gain": -0.0319
+    }
+  ]
+}
